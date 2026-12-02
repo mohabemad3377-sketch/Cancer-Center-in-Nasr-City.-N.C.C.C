@@ -1,0 +1,737 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "A patient clinic appointment booked with a specialist.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the patient."
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "Identifier of the specialist doctor."
+        },
+        "doctorName": {
+          "type": "string",
+          "description": "Display name of the doctor."
+        },
+        "specialty": {
+          "type": "string",
+          "description": "Medical department or specialty."
+        },
+        "appointmentDate": {
+          "type": "string",
+          "description": "Scheduled date string (e.g., 2026-11-15)."
+        },
+        "appointmentTime": {
+          "type": "string",
+          "description": "Scheduled time slot (e.g., 10:30 AM)."
+        },
+        "visitType": {
+          "type": "string",
+          "enum": ["in_clinic", "video"],
+          "description": "Consultation mode."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "completed", "cancelled"],
+          "description": "Appointment lifecycle state."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for the visit."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional patient notes."
+        },
+        "feeUsd": {
+          "type": "integer",
+          "description": "Consultation fee in USD."
+        },
+        "requestedDate": {
+          "type": "string",
+          "description": "Originally requested appointment date before any daily-limit carryover."
+        },
+        "wasCarriedOver": {
+          "type": "boolean",
+          "description": "True if the appointment was carried over to the next available day because the 20/day doctor limit was reached."
+        },
+        "dailyQueueNumber": {
+          "type": "integer",
+          "description": "Assigned daily queue number (1..20) for that doctor and date."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "doctorId",
+        "doctorName",
+        "specialty",
+        "appointmentDate",
+        "appointmentTime",
+        "visitType",
+        "status",
+        "reason",
+        "feeUsd",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PatientProfile": {
+      "title": "PatientProfile",
+      "description": "Patient medical summary card and emergency details.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the patient."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Patient full name."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number."
+        },
+        "age": {
+          "type": "integer",
+          "description": "Patient age in years."
+        },
+        "bloodType": {
+          "type": "string",
+          "description": "Blood group (e.g., O+)."
+        },
+        "allergies": {
+          "type": "string",
+          "description": "Known allergies."
+        },
+        "conditions": {
+          "type": "string",
+          "description": "Chronic medical conditions."
+        },
+        "emergencyContact": {
+          "type": "string",
+          "description": "Emergency contact name and phone."
+        },
+        "insuranceProvider": {
+          "type": "string",
+          "description": "Medical insurance provider."
+        },
+        "email": {
+          "type": "string",
+          "description": "Patient contact email address."
+        },
+        "nationalId": {
+          "type": "string",
+          "description": "Patient national ID number."
+        },
+        "personalPhoto": {
+          "type": "string",
+          "description": "Compressed JPEG Base64 thumbnail of patient personal photo."
+        },
+        "idPhoto": {
+          "type": "string",
+          "description": "Compressed JPEG Base64 thumbnail of patient national ID photo."
+        },
+        "idFrontPhoto": {
+          "type": "string",
+          "description": "Compressed JPEG Base64 thumbnail of the front of the national ID."
+        },
+        "idBackPhoto": {
+          "type": "string",
+          "description": "Compressed JPEG Base64 thumbnail of the back of the national ID."
+        },
+        "personalPhotoVerified": {
+          "type": "boolean",
+          "description": "Whether the personal photo was captured via live camera with anti-bot liveness verification."
+        },
+        "personalPhotoVerificationMethod": {
+          "type": "string",
+          "description": "Verification method identifier (e.g., camerax_mlkit_liveness)."
+        },
+        "personalPhotoCapturedAt": {
+          "type": "integer",
+          "description": "Epoch millisecond timestamp when the live personal photo was captured."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "phone",
+        "age",
+        "bloodType",
+        "allergies",
+        "conditions",
+        "emergencyContact",
+        "insuranceProvider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VitalRecord": {
+      "title": "VitalRecord",
+      "description": "Patient vital signs log entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the patient."
+        },
+        "systolic": {
+          "type": "integer",
+          "description": "Systolic blood pressure in mmHg."
+        },
+        "diastolic": {
+          "type": "integer",
+          "description": "Diastolic blood pressure in mmHg."
+        },
+        "heartRate": {
+          "type": "integer",
+          "description": "Heart rate in bpm."
+        },
+        "weightKg": {
+          "type": "number",
+          "description": "Weight in kilograms."
+        },
+        "bloodGlucose": {
+          "type": "integer",
+          "description": "Blood glucose in mg/dL."
+        },
+        "recordedDate": {
+          "type": "string",
+          "description": "Date label of reading."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "systolic",
+        "diastolic",
+        "heartRate",
+        "weightKg",
+        "bloodGlucose",
+        "recordedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HealthRecord": {
+      "title": "HealthRecord",
+      "description": "Past patient visit diagnosis and treatment notes record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the patient."
+        },
+        "visitDate": {
+          "type": "string",
+          "description": "Date of the clinical visit (e.g., 2026-10-18)."
+        },
+        "doctorName": {
+          "type": "string",
+          "description": "Attending physician name."
+        },
+        "specialty": {
+          "type": "string",
+          "description": "Medical specialty or department."
+        },
+        "diagnosis": {
+          "type": "string",
+          "description": "Clinical diagnosis for the visit."
+        },
+        "treatmentNotes": {
+          "type": "string",
+          "description": "Detailed treatment plan, procedures, and care notes."
+        },
+        "medications": {
+          "type": "string",
+          "description": "Prescribed medications or dosage instructions."
+        },
+        "followUpDate": {
+          "type": "string",
+          "description": "Optional recommended follow-up date."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "visitDate",
+        "doctorName",
+        "specialty",
+        "diagnosis",
+        "treatmentNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PatientMedication": {
+      "title": "PatientMedication",
+      "description": "Patient daily prescribed medication and scheduled dosage reminder times.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the patient."
+        },
+        "name": {
+          "type": "string",
+          "description": "Prescribed medication name."
+        },
+        "dosage": {
+          "type": "string",
+          "description": "Dose strength or unit amount (e.g., 20 mg, 1 tablet)."
+        },
+        "frequency": {
+          "type": "string",
+          "enum": ["once_daily", "twice_daily", "three_times_daily", "as_needed"],
+          "description": "Daily administration frequency."
+        },
+        "dosageTimes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Scheduled daily reminder time labels (e.g., 08:00 AM, 08:00 PM)."
+        },
+        "instructions": {
+          "type": "string",
+          "description": "Optional prescribing physician or intake instructions."
+        },
+        "remindersEnabled": {
+          "type": "boolean",
+          "description": "Whether daily dosage reminder notifications are active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "dosage",
+        "frequency",
+        "dosageTimes",
+        "remindersEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DoctorDailySchedule": {
+      "title": "DoctorDailySchedule",
+      "description": "Aggregate daily booking count for a doctor/consultant capped at 20 appointments per day.",
+      "type": "object",
+      "properties": {
+        "doctorId": {
+          "type": "string",
+          "description": "Identifier of the specialist or consultant."
+        },
+        "dateIso": {
+          "type": "string",
+          "description": "Schedule date in yyyy-MM-dd format."
+        },
+        "bookedCount": {
+          "type": "integer",
+          "description": "Active appointments booked on this date (0..20)."
+        },
+        "maxDailyCapacity": {
+          "type": "integer",
+          "description": "Daily limit per doctor (20)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "doctorId",
+        "dateIso",
+        "bookedCount",
+        "maxDailyCapacity",
+        "updatedAt"
+      ]
+    },
+    "RegistrationRequest": {
+      "title": "RegistrationRequest",
+      "description": "New member registration application with national ID photos queued for N.C.C.C developer review and approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the applicant." },
+        "fullName": { "type": "string", "description": "Applicant full name." },
+        "phone": { "type": "string", "description": "Applicant phone number." },
+        "email": { "type": "string", "description": "Applicant email address." },
+        "nationalId": { "type": "string", "description": "National ID number." },
+        "age": { "type": "integer", "description": "Applicant age." },
+        "bloodType": { "type": "string", "description": "Applicant blood type." },
+        "insuranceProvider": { "type": "string", "description": "Insurance provider." },
+        "personalPhoto": { "type": "string", "description": "Live-verified personal selfie JPEG Base64." },
+        "idFrontPhoto": { "type": "string", "description": "National ID front photo JPEG Base64." },
+        "idBackPhoto": { "type": "string", "description": "National ID back photo JPEG Base64." },
+        "personalPhotoVerified": { "type": "boolean", "description": "True if personal photo passed live camera check." },
+        "personalPhotoVerificationMethod": { "type": "string", "description": "Verification method ID." },
+        "personalPhotoCapturedAt": { "type": "integer", "description": "Capture epoch ms." },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Developer review decision status."
+        },
+        "reviewNote": { "type": "string", "description": "Optional reviewer decision note." },
+        "reviewedBy": { "type": "string", "description": "Reviewer identifier/email." },
+        "reviewedAt": { "type": "string", "format": "date-time", "description": "Review timestamp." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submission timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp." }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "phone",
+        "email",
+        "nationalId",
+        "age",
+        "bloodType",
+        "insuranceProvider",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Developer/Admin reviewer marker document provisioned outside client writes.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "description": "Reviewer role name (e.g. developer)." }
+      },
+      "required": ["role"]
+    },
+    "DoctorRole": {
+      "title": "DoctorRole",
+      "description": "Treating physician reviewer marker document provisioned outside client writes.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "description": "Physician reviewer role name (e.g. doctor)." },
+        "licenseId": { "type": "string", "description": "Medical syndicate license ID." }
+      },
+      "required": ["role"]
+    },
+    "ClinicDailySchedule": {
+      "title": "ClinicDailySchedule",
+      "description": "Aggregate daily slot counters for each of the 8 outpatient clinics: 25 regular slots + 5 emergency slots per day.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string", "description": "Outpatient clinic identifier." },
+        "dateIso": { "type": "string", "description": "Schedule date in yyyy-MM-dd format." },
+        "regularBookedCount": { "type": "integer", "description": "Booked standard outpatient visits (0..25)." },
+        "maxRegularCapacity": { "type": "integer", "description": "Daily standard capacity per clinic (25)." },
+        "emergencyBookedCount": { "type": "integer", "description": "Booked emergency visits (0..5)." },
+        "maxEmergencyCapacity": { "type": "integer", "description": "Daily emergency capacity per clinic (5)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": [
+        "clinicId",
+        "dateIso",
+        "regularBookedCount",
+        "maxRegularCapacity",
+        "emergencyBookedCount",
+        "maxEmergencyCapacity",
+        "updatedAt"
+      ]
+    },
+    "OutpatientBooking": {
+      "title": "OutpatientBooking",
+      "description": "Outpatient clinic booking (25 regular or 5 emergency/day) supporting treating physician electronic signature approval via app or web portal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the patient." },
+        "patientName": { "type": "string", "description": "Patient display name." },
+        "patientPhone": { "type": "string", "description": "Patient phone number." },
+        "clinicId": { "type": "string", "description": "Outpatient clinic identifier (1 of 8 clinics)." },
+        "clinicName": { "type": "string", "description": "Outpatient clinic display name." },
+        "clinicNumber": { "type": "integer", "description": "Outpatient clinic number (1..8)." },
+        "doctorId": { "type": "string", "description": "Treating doctor identifier." },
+        "doctorName": { "type": "string", "description": "Treating doctor display name." },
+        "appointmentDate": { "type": "string", "description": "Date in yyyy-MM-dd format." },
+        "appointmentTime": { "type": "string", "description": "Selected time slot." },
+        "bookingTier": { "type": "string", "enum": ["regular", "emergency"], "description": "25 regular or 5 emergency tier." },
+        "queueNumber": { "type": "integer", "description": "Slot queue number within regular (1..25) or emergency (1..5)." },
+        "reason": { "type": "string", "description": "Clinical reason / emergency justification." },
+        "notes": { "type": "string", "description": "Optional patient notes." },
+        "approvalStatus": {
+          "type": "string",
+          "enum": ["confirmed", "pending_doctor_signature", "doctor_signed_approved", "rejected", "cancelled"],
+          "description": "Booking and physician e-signature approval state."
+        },
+        "approvalChannel": { "type": "string", "enum": ["app", "web", ""], "description": "Whether the physician signed via mobile app or web portal." },
+        "physicianSignatureBase64": { "type": "string", "description": "PNG Base64 image of the treating physician handwritten electronic signature." },
+        "physicianSignedBy": { "type": "string", "description": "Name or email of signing treating physician." },
+        "physicianLicenseId": { "type": "string", "description": "Medical syndicate license identifier of signing physician." },
+        "physicianSignatureCode": { "type": "string", "description": "Verification code linking app and web signing portals." },
+        "physicianNote": { "type": "string", "description": "Optional clinical approval or rejection note." },
+        "physicianSignedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of electronic signature." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": [
+        "userId",
+        "patientName",
+        "clinicId",
+        "clinicName",
+        "clinicNumber",
+        "doctorId",
+        "doctorName",
+        "appointmentDate",
+        "appointmentTime",
+        "bookingTier",
+        "queueNumber",
+        "reason",
+        "approvalStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommitteeDailySchedule": {
+      "title": "CommitteeDailySchedule",
+      "description": "Aggregate daily case counter for each Consultant Medical Committee capped at 10 cases per session day.",
+      "type": "object",
+      "properties": {
+        "committeeId": { "type": "string", "description": "Consultant medical committee identifier." },
+        "dateIso": { "type": "string", "description": "Session date in yyyy-MM-dd format." },
+        "bookedCasesCount": { "type": "integer", "description": "Booked medical cases on this date (0..10)." },
+        "maxCasesCapacity": { "type": "integer", "description": "Daily medical committee cap (10 cases)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": [
+        "committeeId",
+        "dateIso",
+        "bookedCasesCount",
+        "maxCasesCapacity",
+        "updatedAt"
+      ]
+    },
+    "CommitteeCaseBooking": {
+      "title": "CommitteeCaseBooking",
+      "description": "Patient medical case submitted to a specialized Consultant Committee selected via CV, capped at 10 cases/day and ordered by health severity/risk level.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the submitting patient." },
+        "patientName": { "type": "string", "description": "Patient display name." },
+        "patientPhone": { "type": "string", "description": "Patient phone number." },
+        "committeeId": { "type": "string", "description": "Selected consultant committee ID." },
+        "committeeName": { "type": "string", "description": "Selected consultant committee name." },
+        "departmentId": { "type": "string", "description": "Medical department identifier." },
+        "departmentName": { "type": "string", "description": "Medical department name." },
+        "selectedByCvDoctor": { "type": "string", "description": "Lead consultant selected from committee CV." },
+        "committeeDate": { "type": "string", "description": "Scheduled committee session date (yyyy-MM-dd)." },
+        "committeeTime": { "type": "string", "description": "Scheduled committee session time." },
+        "severityLevel": {
+          "type": "string",
+          "enum": ["critical", "high", "moderate", "stable"],
+          "description": "Patient health condition risk/severity tier."
+        },
+        "severityRank": { "type": "integer", "description": "Triage priority rank (1=critical highest priority .. 4=stable)." },
+        "severityScore": { "type": "integer", "description": "Clinical risk score (1..100)." },
+        "caseNumber": { "type": "integer", "description": "Daily slot number (1..10)." },
+        "diagnosisSummary": { "type": "string", "description": "Clinical case summary & presenting diagnosis." },
+        "clinicalStage": { "type": "string", "description": "Optional tumor stage or urgency classification." },
+        "pathologyNotes": { "type": "string", "description": "Optional pathology/imaging findings." },
+        "status": {
+          "type": "string",
+          "enum": ["scheduled", "reviewed", "urgent_escalated", "cancelled"],
+          "description": "Committee review lifecycle status."
+        },
+        "committeeDecisionNote": { "type": "string", "description": "Optional consultant committee decision notes." },
+        "reviewedBy": { "type": "string", "description": "Reviewer identifier." },
+        "reviewedAt": { "type": "string", "format": "date-time", "description": "Review timestamp." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submission timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp." }
+      },
+      "required": [
+        "userId",
+        "patientName",
+        "committeeId",
+        "committeeName",
+        "departmentId",
+        "departmentName",
+        "selectedByCvDoctor",
+        "committeeDate",
+        "committeeTime",
+        "severityLevel",
+        "severityRank",
+        "severityScore",
+        "caseNumber",
+        "diagnosisSummary",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppReleaseConfig": {
+      "title": "AppReleaseConfig",
+      "description": "Verified signed HTTPS APK download configuration published only by authorized N.C.C.C developers.",
+      "type": "object",
+      "properties": {
+        "versionName": { "type": "string", "description": "Published APK version name (e.g., 1.0)." },
+        "apkDownloadUrl": { "type": "string", "description": "Verified HTTPS download URL for the signed APK." },
+        "sha256Checksum": { "type": "string", "description": "SHA-256 checksum of the release APK." },
+        "releaseNotes": { "type": "string", "description": "Optional release notes." },
+        "updatedBy": { "type": "string", "description": "Authorized developer email/UID who published the release." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": [
+        "versionName",
+        "apkDownloadUrl",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "DocumentSignature": {
+      "title": "DocumentSignature",
+      "description": "Canvas-drawn digital signature saved as a PNG Base64 image associated with the current authenticated user session and target medical document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the signer." },
+        "documentId": { "type": "string", "description": "Identifier of the signed medical record or profile document." },
+        "documentType": {
+          "type": "string",
+          "enum": ["medical_record", "patient_profile", "visit_consent"],
+          "description": "Category of the signed medical document."
+        },
+        "documentTitle": { "type": "string", "description": "Human-readable title of the medical document." },
+        "signerName": { "type": "string", "description": "Full name of the user signing the document." },
+        "signerRole": { "type": "string", "description": "Role capacity of the signer." },
+        "sessionEmail": { "type": "string", "description": "Email associated with the active Firebase Auth session." },
+        "signatureImageBase64": { "type": "string", "description": "PNG Base64 encoded canvas signature image." },
+        "tamperDigest": { "type": "string", "description": "SHA-256 anti-tamper fingerprint of document and signature bytes." },
+        "signedAtLabel": { "type": "string", "description": "Formatted actual timestamp when signed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": [
+        "userId",
+        "documentId",
+        "documentType",
+        "documentTitle",
+        "signerName",
+        "signerRole",
+        "signatureImageBase64",
+        "tamperDigest",
+        "signedAtLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Clinic appointments belonging to an authenticated patient."
+    },
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/PatientProfile" },
+      "description": "Patient health profile document owned by the authenticated user."
+    },
+    "/users/{userId}/vitals/{vitalId}": {
+      "schema": { "$ref": "#/entities/VitalRecord" },
+      "description": "Logged vital sign readings owned by the authenticated user."
+    },
+    "/users/{userId}/healthRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/HealthRecord" },
+      "description": "Past patient health records including visit dates, diagnosis, and treatment notes."
+    },
+    "/users/{userId}/medications/{medicationId}": {
+      "schema": { "$ref": "#/entities/PatientMedication" },
+      "description": "Daily prescribed medications and dosage reminder schedules owned by the patient."
+    },
+    "/users/{userId}/documentSignatures/{signatureId}": {
+      "schema": { "$ref": "#/entities/DocumentSignature" },
+      "description": "Canvas-drawn digital signature PNG images linked to the authenticated user session and medical documents."
+    },
+    "/doctorSchedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/DoctorDailySchedule" },
+      "description": "Shared daily doctor/consultant slot counter capped at 20 appointments per day."
+    },
+    "/registrationRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/RegistrationRequest" },
+      "description": "Member onboarding verification queue containing applicant details and National ID photos for developer review."
+    },
+    "/adminRoles/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Server-provisioned developer reviewer access roles."
+    },
+    "/doctorRoles/{userId}": {
+      "schema": { "$ref": "#/entities/DoctorRole" },
+      "description": "Server-provisioned treating physician e-signature reviewer access roles."
+    },
+    "/clinicSchedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ClinicDailySchedule" },
+      "description": "Shared daily outpatient clinic counter enforcing 25 regular + 5 emergency bookings per clinic per day."
+    },
+    "/outpatientBookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/OutpatientBooking" },
+      "description": "Outpatient clinic bookings synced between Android app and Web portal with treating physician electronic signatures."
+    },
+    "/committeeSchedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/CommitteeDailySchedule" },
+      "description": "Shared daily consultant committee slot counter enforcing 10 medical cases per committee date."
+    },
+    "/committeeCases/{caseId}": {
+      "schema": { "$ref": "#/entities/CommitteeCaseBooking" },
+      "description": "Patient cases presented to specialized consultant medical committees ordered by health severity."
+    },
+    "/appReleases/{releaseId}": {
+      "schema": { "$ref": "#/entities/AppReleaseConfig" },
+      "description": "Developer-published verified HTTPS APK release links and SHA-256 fingerprints."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Oncology Center in Nasr City",
+  "description": "Oncology Center in Nasr City (N.C.C.C) — Patient portal for browsing oncology & specialist departments, booking 20/day capped doctor appointments with automatic carryover, managing health profiles, and viewing upcoming/past appointments and medical records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
